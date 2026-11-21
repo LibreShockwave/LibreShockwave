@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LibreShockwave: an open source Shockwave and Director runtime</title>
+  <meta name="description" content="LibreShockwave is a C++20 reimplementation of the Macromedia and Adobe Shockwave runtime. It parses Director files, runs Lingo, renders the score, and plays movies natively or in the browser through WebAssembly.">
+  <meta name="theme-color" content="#0a0b0c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LibreShockwave: an open source Shockwave and Director runtime">
+  <meta property="og:description" content="A C++20 runtime for Director and Shockwave movies. Native builds, a Qt debugger, and a WebAssembly player that runs in the browser.">
+  <meta property="og:url" content="https://libreshockwave.net/">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/controls.css">
+  <link rel="stylesheet" href="assets/components.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <img src="assets/logo.svg" alt="" width="20" height="20">
+      <span>Libre<b>Shockwave</b></span>
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#play">play</a>
+      <a href="#features">features</a>
+      <a href="#formats">formats</a>
+      <a href="#debugger">debugger</a>
+      <a href="#build">build</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to light theme">light</button>
+      <a class="btn small" href="https://github.com/Quackster/LibreShockwave">github</a>
+      <a class="btn small primary" href="player.html">player</a>
+    </div>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel">menu</button>
+  </div>
+  <div class="menu-panel" id="menu-panel">
+    <ul>
+      <li><a href="#play">play a movie</a></li>
+      <li><a href="#features">what the runtime does</a></li>
+      <li><a href="#formats">formats it reads</a></li>
+      <li><a href="#debugger">debugger</a></li>
+      <li><a href="#build">build and embed</a></li>
+      <li><a href="player.html">full web player</a></li>
+      <li><a href="https://github.com/Quackster/LibreShockwave">source on GitHub</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">open source &middot; c++20 &middot; agpl-3.0</p>
+        <h1>A Shockwave runtime written in C++</h1>
+        <p class="lede">
+          LibreShockwave is a free implementation of the Macromedia and Adobe Shockwave runtime.
+          It reads Director files, runs the Lingo virtual machine, draws the score, and plays the
+          movie. The same core runs as a native binary and as WebAssembly in a browser tab. The
+          browser build needs no plugin.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#play">play a movie here</a>
+          <a class="btn" href="#build">build it from source</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>4&ndash;12</b><span>Director versions</span></div>
+          <div class="stat"><b>5</b><span>file extensions</span></div>
+          <div class="stat"><b>20</b><span>ink effects</span></div>
+          <div class="stat"><b>76</b><span>Lingo opcodes</span></div>
+          <div class="stat"><b>3</b><span>build targets</span></div>
+        </div>
+      </div>
+
+      <figure class="console" aria-hidden="true">
+        <div class="console-bar">
+          <span class="dot live"></span>
+          <span>score.lscr</span>
+          <span class="spacer"></span>
+          <span>640x480 &middot; 60 fps</span>
+        </div>
+        <div class="stage-mock">
+          <span class="chip one"></span>
+          <span class="chip two"></span>
+          <span class="sprite"></span>
+          <span class="sprite b"></span>
+        </div>
+        <figcaption class="score-mock">
+          <div class="row"><span>ch 1</span><span class="cells"><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell"></i><i class="cell"></i><i class="cell on"></i><i class="cell on"></i><i class="cell"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell"></i><i class="cell"></i><i class="cell on"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i></span></div>
+          <div class="row"><span>ch 2</span><span class="cells"><i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell hot"></i><i class="cell hot"></i><i class="cell hot"></i><i class="cell hot"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i></span></div>
+          <div class="row"><span>ch 3</span><span class="cells"><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i><i class="cell on"></i></span></div>
+          <div class="row"><span></span><span class="cells"><i class="playhead"></i></span></div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="wrap doc-shell">
+
+    <nav class="rail" id="rail" aria-label="Contents">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#play">play a movie</a></li>
+        <li><a href="#features">runtime</a></li>
+        <li><a href="#formats">formats</a></li>
+        <li><a href="#debugger">debugger</a></li>
+        <li><a href="#build">build and embed</a></li>
+      </ol>
+      <p class="rail-foot">agpl-3.0 &middot; c++20</p>
+    </nav>
+
+    <div class="doc">
+
+      <section class="section" id="play">
+        <div class="sec-title"><span class="n">01</span><h2>Run a movie in the browser</h2></div>
+        <div class="section-head">
+          <p>
+            The runtime compiles to WebAssembly and runs in a worker thread. Enter the address of a
+            <code>.dir</code>, <code>.dcr</code>, <code>.dxr</code>, <code>.cct</code>, or <code>.cst</code>
+            file, or drop a file on the stage. The runtime is about 8&nbsp;MB, so nothing downloads until you
+            ask for a movie. The movie itself must allow cross-origin fetches or sit on this origin.
+          </p>
+        </div>
+
+        <div class="player-slot" id="inline-slot">
+          <div class="slot-poster" id="inline-poster">
+            <p class="poster-title">stage &middot; 640x480 &middot; waiting for a movie</p>
+            <form id="inline-form" class="slot-form">
+              <label class="slot-label" for="inline-url">movie url</label>
+              <input id="inline-url" type="text" inputmode="url" placeholder="https://example.com/game.dcr"
+                     spellcheck="false" autocomplete="off">
+              <div class="slot-actions">
+                <button class="btn primary" type="submit">load movie</button>
+                <button class="btn ghost" type="button" id="inline-file-pick">choose file&hellip;</button>
+                <input id="inline-file" type="file" accept=".dir,.dcr,.dxr,.cct,.cst" hidden>
+              </div>
+              <p>Or drag a movie file onto this box.</p>
+            </form>
+          </div>
+          <canvas id="inline-stage" width="640" height="480"></canvas>
+          <div class="slot-status">
+            <span id="inline-status">Idle. No runtime loaded yet.</span>
+            <span class="spacer"></span>
+            <a href="player.html">full player: parameters, tempo, debug log &rarr;</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="sec-title"><span class="n">02</span><h2>What the runtime does</h2></div>
+        <div class="section-head">
+          <p>
+            Every feature is generic runtime behaviour. A new movie runs against the same binary with
+            no code changes: no branches keyed to a cast member, a script name, or a particular game.
+          </p>
+        </div>
+
+        <div class="entry">
+          <h3>Lingo virtual machine</h3>
+          <div>
+            <p>A bytecode interpreter with symbol, global, property, and handler resolution.</p>
+            <ul>
+              <li>76-opcode dispatch table</li>
+              <li>Script-instance properties and parent scripts</li>
+              <li>Arbitrary-precision integers for Lingo crypto handlers</li>
+              <li>Bytecode decompiler that writes <code>.ls</code> source</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="entry">
+          <h3>Renderer</h3>
+          <div>
+            <p>The score is composited sprite by sprite, in channel order, with authored inks.</p>
+            <ul>
+              <li>20 ink modes, from COPY to DARKEN</li>
+              <li>Palette, RGBA, and native-alpha sources</li>
+              <li>MATTES and colour remaps</li>
+              <li>Baked and live member paths</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="entry">
+          <h3>Cast and members</h3>
+          <div>
+            <p>Bitmaps, text, scripts, sounds, shapes, palettes, fonts, and Shockwave3D metadata.</p>
+            <ul>
+              <li>1/2/4/8/16/32-bit bitmap depths</li>
+              <li>Field and rich text through STXT and XMED</li>
+              <li>MP3, PCM WAV, and IMA ADPCM sound</li>
+              <li>PFR1 fonts converted to TrueType</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="entry">
+          <h3>Multiuser and NetLingo</h3>
+          <div>
+            <p>Movie sockets and the Multiuser Xtra sit behind one transport-agnostic bridge.</p>
+            <ul>
+              <li>Raw TCP on native builds</li>
+              <li>WebSocket relay in the browser</li>
+              <li>GetNetText, the net objects, and netDone</li>
+              <li>XML parser Xtra</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="entry">
+          <h3>Debugger</h3>
+          <div>
+            <p>A Qt application that steps the VM while the movie is live.</p>
+            <ul>
+              <li>Breakpoints, stepping, call stack, watches</li>
+              <li>Bytecode and decompiled views</li>
+              <li>Input recording and timed replay</li>
+              <li>Frame dumps for visual diffs</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="entry">
+          <h3>Native and WebAssembly builds</h3>
+          <div>
+            <p>The same C++ runs on a desktop and inside a browser worker.</p>
+            <ul>
+              <li>Native: probe tools, asset extractor, debugger</li>
+              <li>WASM: single-threaded, no shared memory, no special headers</li>
+              <li>Linux, Windows, and Emscripten targets</li>
+              <li>Library target <code>LibreShockwave::libreshockwave</code></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="formats">
+        <div class="sec-title"><span class="n">03</span><h2>Formats it reads</h2></div>
+        <div class="section-head">
+          <p>
+            The parser walks Director containers directly. It handles both byte orders and decompresses
+            Afterburner output before the cast reader sees it.
+          </p>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <h3 class="sub-title">input</h3>
+            <dl class="dl">
+              <dt>Containers</dt>
+              <dd><code>RIFX</code> <code>XFIR</code> <code>RIFF</code> <code>FFIR</code></dd>
+              <dt>Byte order</dt>
+              <dd>Big-endian and little-endian</dd>
+              <dt>Compression</dt>
+              <dd>Afterburner (<code>.dcr</code>, <code>.cct</code>)</dd>
+              <dt>Extensions</dt>
+              <dd><code>.dir</code> <code>.dxr</code> <code>.dcr</code> <code>.cct</code> <code>.cst</code></dd>
+              <dt>Versions</dt>
+              <dd>Director 4 through 12</dd>
+              <dt>Score</dt>
+              <dd>Frames, channels, labels, palettes, tempos, behavior intervals</dd>
+            </dl>
+          </div>
+          <div>
+            <h3 class="sub-title">extraction output</h3>
+            <dl class="dl">
+              <dt>Bitmaps</dt>
+              <dd>Indexed and RGBA buffers, native alpha, matte data</dd>
+              <dt>Text</dt>
+              <dd>Field and rich text from STXT and XMED</dd>
+              <dt>Sound</dt>
+              <dd>MP3 copy, PCM to WAV, IMA ADPCM decode</dd>
+              <dt>Palettes</dt>
+              <dd>Built-in Director sets and custom CLUT chunks</dd>
+              <dt>Fonts</dt>
+              <dd>PFR1 parsed and written as TrueType</dd>
+              <dt>Scripts</dt>
+              <dd>Decompiled <code>.ls</code> and <code>.lsasm</code> listings</dd>
+            </dl>
+          </div>
+        </div>
+
+        <p class="stack-lg">The asset extractor writes all of it to disk in one pass:</p>
+        <div class="code">
+          <div class="code-bar"><span>shell</span><span class="spacer"></span>
+            <button class="copy-btn" type="button" data-copy-target="ex-code">copy</button></div>
+<pre id="ex-code"><code><span class="tok-c"># out, bitmaps/, text/, sounds/, palettes/, raw_chunks/, scripts/</span>
+./cmake-build-release/cpp/libreshockwave_asset_extractor path/to/dcr-files path/to/output</code></pre>
+        </div>
+      </section>
+
+      <section class="section" id="debugger">
+        <div class="sec-title"><span class="n">04</span><h2>Debug a running movie</h2></div>
+        <div class="section-head">
+          <p>
+            The desktop debugger attaches to the running VM. Select a script, read the decompiled handler,
+            click a gutter to set a breakpoint, and inspect locals, properties, globals, and watches when
+            execution stops.
+          </p>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <h3 class="sub-title">stopped at a breakpoint</h3>
+            <div class="dbg" aria-hidden="true">
+              <ul class="ln">
+                <li>41</li>
+                <li class="bp">42</li>
+                <li>43</li>
+                <li>44</li>
+                <li>45</li>
+              </ul>
+              <pre class="src">on mouseUp me
+  <span class="tok-k">set</span> gConn = gConnList[me.connIndex]
+  gConn.sendPacket(buildRequest())  <span class="tok-c">&lt;-- break</span>
+  <span class="tok-k">if</span> (gConn.musConnected) then
+    goto <span class="tok-s">"room"</span>
+  end if</pre>
+            </div>
+            <h3 class="sub-title stack-lg">locals</h3>
+            <dl class="dl keys">
+              <dt>me</dt>
+              <dd>sprite 14 (button behavior)</dd>
+              <dt>gConn</dt>
+              <dd>connection instance #3</dd>
+              <dt>gConn.musConnected</dt>
+              <dd>1</dd>
+            </dl>
+          </div>
+
+          <div>
+            <h3 class="sub-title">stepping keys</h3>
+            <dl class="dl keys">
+              <dt><kbd>F5</kbd></dt>
+              <dd>Continue</dd>
+              <dt><kbd>Esc</kbd></dt>
+              <dd>Pause</dd>
+              <dt><kbd>F9</kbd></dt>
+              <dd>Toggle breakpoint</dd>
+              <dt><kbd>F10</kbd></dt>
+              <dd>Step over</dd>
+              <dt><kbd>F11</kbd></dt>
+              <dd>Step into</dd>
+              <dt><kbd>Shift+F11</kbd></dt>
+              <dd>Step out</dd>
+            </dl>
+
+            <h3 class="sub-title stack-lg">record and replay</h3>
+            <p class="muted">
+              <strong>Play &amp; Record</strong> captures stage mouse and keyboard input to a
+              <code>.lswdebug</code> file. It is plain JSON, so you can hand-edit a click and re-run a
+              narrower test. The replay clock only advances while the movie is loaded and the network
+              handshake is ready, so events are never injected into an empty score.
+            </p>
+            <div class="code">
+              <div class="code-bar"><span>shell</span><span class="spacer"></span>
+                <button class="copy-btn" type="button" data-copy-target="dbg-code">copy</button></div>
+<pre id="dbg-code"><code>libreshockwave_debugger --play path/to/movie.dcr
+libreshockwave_debugger --play path/to/session.lswdebug
+LIBRESHOCKWAVE_DEBUGGER_FRAME_DUMP=/tmp/frame.png \
+  libreshockwave_debugger --play session.lswdebug</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="build">
+        <div class="sec-title"><span class="n">05</span><h2>Build and embed</h2></div>
+        <div class="section-head">
+          <p>
+            You need CMake 3.20, a C++20 compiler, and zlib. Qt6 or Qt5 adds the debugger. Emscripten adds
+            the browser target. The build script prints the package names for your distribution.
+          </p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Build target">
+          <button type="button" role="tab" id="tab-native" aria-controls="pane-native" aria-selected="true"
+                  tabindex="0">native</button>
+          <button type="button" role="tab" id="tab-browser" aria-controls="pane-browser" aria-selected="false"
+                  tabindex="-1">browser</button>
+          <button type="button" role="tab" id="tab-embed" aria-controls="pane-embed" aria-selected="false"
+                  tabindex="-1">embed in your page</button>
+        </div>
+
+        <div id="pane-native" role="tabpanel" aria-labelledby="tab-native" tabindex="0">
+          <p class="muted">
+            Probes, the asset extractor, and the Qt debugger. Run
+            <code>./build.sh --deps</code> first to see what your distribution needs.
+          </p>
+          <div class="code">
+            <div class="code-bar"><span>shell</span><span class="spacer"></span>
+              <button class="copy-btn" type="button" data-copy-target="build-code">copy</button></div>
+<pre id="build-code"><code><span class="tok-c"># print or install dependencies for your distro</span>
+./build.sh --deps
+./build.sh --install-deps
+
+<span class="tok-c"># probes, extractor, and debugger</span>
+./build.sh --release
+./cmake-build-release/cpp/libreshockwave_debugger_app/libreshockwave_debugger movie.dcr</code></pre>
+          </div>
+        </div>
+
+        <div id="pane-browser" role="tabpanel" aria-labelledby="tab-browser" tabindex="0" hidden>
+          <p class="muted">
+            The WASM build is single-threaded. It uses no pthreads and no shared memory, so it does not
+            need <code>SharedArrayBuffer</code> or cross-origin isolation headers. Remote movie servers
+            still need to allow CORS, or you serve the movie from the same origin.
+          </p>
+          <div class="code">
+            <div class="code-bar"><span>shell</span><span class="spacer"></span>
+              <button class="copy-btn" type="button" data-copy-target="wasm-code">copy</button></div>
+<pre id="wasm-code"><code><span class="tok-c"># from an Emscripten shell</span>
+./build.sh --wasm --release
+cmake --build cmake-build-wasm --target libreshockwave_site_dist -j2
+cd cmake-build-wasm/cpp/site-dist
+python3 -m http.server 8098 --bind 127.0.0.1
+<span class="tok-c"># open http://127.0.0.1:8098/</span></code></pre>
+          </div>
+        </div>
+
+        <div id="pane-embed" role="tabpanel" aria-labelledby="tab-embed" tabindex="0" hidden>
+          <p class="muted">
+            <code>libreshockwave-cpp-player.js</code> exposes one global. Give it a canvas, pass external
+            parameters the way Director passed <code>sw1</code> to <code>swN</code>, and load a movie.
+          </p>
+          <div class="code">
+            <div class="code-bar"><span>html + javascript</span><span class="spacer"></span>
+              <button class="copy-btn" type="button" data-copy-target="embed-code">copy</button></div>
+<pre id="embed-code"><code>&lt;canvas id="stage" width="640" height="480"&gt;&lt;/canvas&gt;
+&lt;script src="libreshockwave-cpp-player.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  const player = LibreShockwavePlayer.create("stage", {
+    params: { sw1: "external.variables.txt=/vars.txt" },
+    onLoad(info) { console.log(info.width + "x" + info.height); },
+    onError(message) { console.error(message); }
+  });
+
+  player.load("movie.dcr");
+&lt;/script&gt;</code></pre>
+          </div>
+          <h3 class="sub-title stack-lg">files to serve next to the page</h3>
+          <dl class="dl keys">
+            <dt><code>libreshockwave-cpp-player.js</code></dt>
+            <dd>Page API and input plumbing</dd>
+            <dt><code>libreshockwave-cpp-worker.js</code></dt>
+            <dd>Worker wrapper, audio, network</dd>
+            <dt><code>libreshockwave-cpp-wasm.js</code></dt>
+            <dd>Emscripten loader</dd>
+            <dt><code>libreshockwave-cpp-wasm.wasm</code></dt>
+            <dd>The runtime</dd>
+          </dl>
+          <p class="stack-lg">Callbacks:</p>
+          <p>
+            <span class="tag">onReady</span><span class="tag">onLoad</span><span class="tag">onFrame</span><span class="tag">onError</span><span class="tag">onWarning</span><span class="tag">onDebug</span><span class="tag">onSocket</span><span class="tag">onNavigation</span><span class="tag">onAudio</span>
+          </p>
+          <p>Methods:</p>
+          <p>
+            <span class="tag live">load</span><span class="tag live">play</span><span class="tag live">pause</span><span class="tag live">stop</span><span class="tag live">setParams</span><span class="tag live">setTempoOverride</span><span class="tag live">setDebugPlaybackEnabled</span><span class="tag live">debugSprites</span><span class="tag live">destroy</span>
+          </p>
+        </div>
+
+        <div class="cta">
+          <h2>The player page</h2>
+          <p>
+            The player page keeps your movie URL, external parameters, tempo override, and relay settings
+            between reloads, so a session is repeatable.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="player.html">open the web player</a>
+            <a class="btn" href="https://github.com/Quackster/LibreShockwave">read the source</a>
+            <a class="btn ghost" href="#play">back to the stage</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="./">
+          <img src="assets/logo.svg" alt="" width="20" height="20">
+          <span>Libre<b>Shockwave</b></span>
+        </a>
+        <p class="muted brand-blurb">
+          A free runtime for Director and Shockwave movies.
+        </p>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="https://github.com/Quackster/LibreShockwave">Source</a></li>
+          <li><a href="https://github.com/Quackster/LibreShockwave/issues">Issues</a></li>
+          <li><a href="player.html">Web player</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>This page</h4>
+        <ul>
+          <li><a href="#play">Play a movie</a></li>
+          <li><a href="#features">Runtime</a></li>
+          <li><a href="#build">Build and embed</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Inspired by</h4>
+        <ul>
+          <li><a href="https://github.com/ProjectorRays/ProjectorRays">ProjectorRays</a></li>
+          <li><a href="https://github.com/scummvm/scummvm">ScummVM</a></li>
+          <li><a href="https://github.com/igorlira/dirplayer-rs">dirplayer-rs</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="statusline">
+      <span><b>license</b> AGPL-3.0</span>
+      <span><b>copyright</b> <span id="year">2026</span> LibreShockwave contributors</span>
+      <span><b>note</b> Shockwave and Director are trademarks of Adobe. Not affiliated.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/runtime-loader.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

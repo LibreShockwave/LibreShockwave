@@ -1,0 +1,387 @@
+/* LibreShockwave site: shared controls: buttons, panels, tabs, forms, banners. */
+
+/* Buttons ----------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+  font: 400 0.88rem/1 var(--mono);
+  padding: 11px 15px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn::before {
+  content: "[";
+  color: var(--line-strong);
+}
+
+.btn::after {
+  content: "]";
+  color: var(--line-strong);
+}
+
+.btn:hover {
+  text-decoration: none;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn:hover::before,
+.btn:hover::after {
+  color: var(--accent);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #14100a;
+  font-weight: 700;
+}
+
+.btn.primary::before,
+.btn.primary::after {
+  color: rgba(20, 16, 10, 0.5);
+}
+
+.btn.primary:hover {
+  color: #14100a;
+  filter: brightness(1.1);
+}
+
+.btn.ghost {
+  background: transparent;
+}
+
+.btn.small {
+  padding: 7px 10px;
+  font-size: 0.82rem;
+}
+
+.btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Panel: a group box with the title set into the top border --------------- */
+
+.panel {
+  position: relative;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  padding: 17px 16px 15px;
+  margin-top: 20px;
+}
+
+.panel + .panel {
+  margin-top: 20px;
+}
+
+.panel > h2 {
+  position: absolute;
+  top: -0.75em;
+  left: 10px;
+  margin: 0;
+  padding: 0 6px;
+  background: var(--bg);
+  color: var(--accent);
+  font-size: 0.74rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.panel-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+/* Definition lists with a rule per row ------------------------------------ */
+
+.dl {
+  display: grid;
+  grid-template-columns: minmax(9rem, max-content) minmax(0, 1fr);
+  gap: 0 18px;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.dl dt {
+  color: var(--text-faint);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.dl dd {
+  margin: 0;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.dl dt:last-of-type,
+.dl dd:last-of-type {
+  border-bottom: 0;
+}
+
+.dl.keys {
+  grid-template-columns: max-content minmax(0, 1fr);
+}
+
+/* Tag chips --------------------------------------------------------------- */
+
+.tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  color: var(--text-faint);
+  border: 1px solid var(--line);
+  padding: 2px 6px;
+  margin: 0 4px 4px 0;
+}
+
+.tag.live {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  background: var(--accent-soft);
+}
+
+/* Tabs -------------------------------------------------------------------- */
+
+.tabs {
+  display: flex;
+  gap: 0;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line-strong);
+  margin-bottom: 16px;
+}
+
+.tabs [role="tab"] {
+  border: 1px solid transparent;
+  border-bottom: 0;
+  background: transparent;
+  color: var(--text-faint);
+  font: 400 0.85rem/1 var(--mono);
+  padding: 9px 13px;
+  cursor: pointer;
+}
+
+.tabs [role="tab"]::before {
+  content: "[ ";
+  color: transparent;
+}
+
+.tabs [role="tab"]::after {
+  content: " ]";
+  color: transparent;
+}
+
+.tabs [role="tab"]:hover {
+  color: var(--text);
+}
+
+.tabs [role="tab"][aria-selected="true"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--line-strong);
+  margin-bottom: -1px;
+  padding-bottom: 10px;
+}
+
+.tabs [role="tab"][aria-selected="true"]::before,
+.tabs [role="tab"][aria-selected="true"]::after {
+  color: var(--accent);
+}
+
+/* Code blocks ------------------------------------------------------------- */
+
+.code {
+  position: relative;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-raise);
+}
+
+.code-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 11px;
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text-faint);
+  font-size: 0.76rem;
+}
+
+.code-bar .spacer {
+  margin-left: auto;
+}
+
+.code pre {
+  margin: 0;
+  padding: 14px 15px;
+  overflow-x: auto;
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+.code pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+  color: var(--text);
+  white-space: pre;
+}
+
+.code + .code {
+  margin-top: 14px;
+}
+
+.copy-btn {
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text-faint);
+  font: 400 0.74rem/1 var(--mono);
+  padding: 4px 7px;
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.tok-c {
+  color: var(--text-faint);
+}
+
+.tok-k {
+  color: var(--accent);
+}
+
+.tok-s {
+  color: var(--sky);
+}
+
+/* Banner ------------------------------------------------------------------ */
+
+.banner {
+  display: none;
+  border: 1px solid var(--bad);
+  background: color-mix(in srgb, var(--bad) 12%, transparent);
+  color: var(--text);
+  font-size: 0.86rem;
+  padding: 12px 14px;
+}
+
+.banner.show {
+  display: block;
+}
+
+.banner code {
+  font-size: 0.82rem;
+}
+
+/* Form controls ----------------------------------------------------------- */
+
+.field {
+  margin-bottom: 12px;
+}
+
+.field > label {
+  display: block;
+  color: var(--text-dim);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.field input[type="text"],
+.field input[type="url"],
+.field input[type="number"],
+.field textarea,
+.field select,
+.slot-form input[type="text"] {
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: var(--bg-raise);
+  color: var(--text);
+  font: 400 0.84rem/1.5 var(--mono);
+  padding: 8px 10px;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 92px;
+  white-space: pre;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus,
+.slot-form input[type="text"]:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.field .hint {
+  margin: 5px 0 0;
+  font-size: 0.76rem;
+  color: var(--text-faint);
+}
+
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-dim);
+  margin-bottom: 9px;
+  cursor: pointer;
+}
+
+.check input {
+  margin-top: 3px;
+  accent-color: var(--accent);
+}
+
+@media (max-width: 720px) {
+  .row-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+@media (max-width: 720px) {
+  .dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .dl dt {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .dl dd {
+    padding-top: 2px;
+  }
+}

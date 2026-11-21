@@ -1,0 +1,580 @@
+/* LibreShockwave landing page: hero, contents rail, editorial rows, inline stage. */
+
+/* Hero -------------------------------------------------------------------- */
+
+.hero {
+  padding: clamp(30px, 5vw, 58px) 0 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero .wrap {
+  display: grid;
+  gap: 32px;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  align-items: start;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--accent);
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  margin-bottom: 14px;
+}
+
+.eyebrow::before {
+  content: "> ";
+  color: var(--text-faint);
+}
+
+.eyebrow::after {
+  content: "\258A";
+  margin-left: 4px;
+  color: var(--accent);
+  animation: blink 1.15s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.hero p.lede {
+  font-size: 0.96rem;
+  color: var(--text-dim);
+  max-width: 66ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 24px;
+}
+
+/* Stats as a status strip ------------------------------------------------- */
+
+/* One-pixel gaps between cells draw the rules for any wrap count. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 1px;
+  border: 1px solid var(--line-strong);
+  background: var(--line);
+}
+
+.stat {
+  padding: 9px 11px;
+  background: var(--surface);
+}
+
+.stat b {
+  display: block;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  color: var(--accent);
+}
+
+.stat span {
+  font-size: 0.74rem;
+  color: var(--text-faint);
+}
+
+/* Score-and-stage illustration ------------------------------------------- */
+
+.console {
+  border: 1px solid var(--line-strong);
+  background: var(--bg-raise);
+}
+
+.console-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text-faint);
+  font-size: 0.74rem;
+}
+
+.console-bar .dot {
+  width: 8px;
+  height: 8px;
+  background: var(--line-strong);
+}
+
+.console-bar .dot.live {
+  background: var(--accent);
+}
+
+.console-bar .spacer {
+  margin-left: auto;
+}
+
+.stage-mock {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 31px, var(--grid-line) 31px 32px),
+    repeating-linear-gradient(90deg, transparent 0 31px, var(--grid-line) 31px 32px),
+    var(--surface);
+  overflow: hidden;
+}
+
+.stage-mock .chip {
+  position: absolute;
+  border: 1px solid color-mix(in srgb, var(--sky) 45%, transparent);
+  background: var(--sky-soft);
+}
+
+.stage-mock .chip.one {
+  left: 8%;
+  top: 10%;
+  width: 38%;
+  height: 12%;
+}
+
+.stage-mock .chip.two {
+  left: 8%;
+  top: 26%;
+  width: 60%;
+  height: 7%;
+}
+
+.stage-mock .sprite {
+  position: absolute;
+  width: 66px;
+  height: 66px;
+  background: var(--accent);
+  animation: drift 7s linear infinite alternate;
+}
+
+.stage-mock .sprite.b {
+  left: 52%;
+  top: 60%;
+  width: 38px;
+  height: 38px;
+  background: var(--sky);
+  opacity: 0.7;
+  animation-duration: 9s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes drift {
+  from {
+    transform: translate(12%, 58%);
+  }
+  to {
+    transform: translate(66%, 14%);
+  }
+}
+
+.score-mock {
+  border-top: 1px solid var(--line-strong);
+  padding: 11px 11px 12px;
+  background: var(--bg-raise);
+}
+
+.score-mock .row {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 5px;
+  font-size: 0.7rem;
+  color: var(--text-faint);
+}
+
+.score-mock .cells {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  gap: 2px;
+}
+
+.score-mock .cell {
+  height: 11px;
+  background: var(--surface-2);
+  outline: 1px solid var(--line);
+}
+
+.score-mock .cell.on {
+  background: color-mix(in srgb, var(--sky) 55%, var(--surface-2));
+  outline-color: color-mix(in srgb, var(--sky) 45%, transparent);
+}
+
+.score-mock .cell.hot {
+  background: var(--accent);
+  outline-color: var(--accent);
+}
+
+.score-mock .playhead {
+  grid-column: 1 / -1;
+  height: 2px;
+  background: var(--accent);
+  width: 4.1%;
+  animation: sweep 4.6s linear infinite;
+}
+
+@keyframes sweep {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(2300%);
+  }
+}
+
+/* Contents rail plus document column -------------------------------------- */
+
+.doc-shell {
+  display: grid;
+  gap: 34px;
+  grid-template-columns: 186px minmax(0, 1fr);
+  align-items: start;
+  padding-top: 30px;
+}
+
+.rail {
+  position: sticky;
+  top: calc(var(--header-h) + 20px);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+}
+
+.rail h2 {
+  margin: 0;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--text-faint);
+  font-size: 0.72rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.rail ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: rail;
+}
+
+.rail li {
+  border-bottom: 1px solid var(--line);
+  counter-increment: rail;
+}
+
+.rail li:last-child {
+  border-bottom: 0;
+}
+
+.rail a {
+  display: block;
+  padding: 7px 10px;
+  color: var(--text-dim);
+  font-size: 0.84rem;
+}
+
+.rail a::before {
+  content: counter(rail) " ";
+  color: var(--text-faint);
+}
+
+.rail a:hover {
+  color: var(--text);
+  background: var(--surface-2);
+  text-decoration: none;
+}
+
+/* The current section keeps its number and is marked by colour and tint. */
+.rail a[aria-current="true"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.rail-foot {
+  padding: 8px 10px;
+  border-top: 1px solid var(--line-strong);
+  color: var(--text-faint);
+  font-size: 0.74rem;
+}
+
+.doc .section {
+  padding: 26px 0 30px;
+  border-top: 1px solid var(--line);
+}
+
+.doc .section:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* Editorial rows --------------------------------------------------------- */
+
+.entry {
+  display: grid;
+  grid-template-columns: 13.5rem minmax(0, 1fr);
+  gap: 4px 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.entry:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.entry > h3 {
+  margin: 0;
+  font-size: 0.94rem;
+}
+
+.entry > h3::before {
+  content: "\25C9 ";
+  color: var(--accent);
+}
+
+.entry p {
+  color: var(--text-dim);
+  font-size: 0.88rem;
+  margin: 0 0 7px;
+}
+
+.entry ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}
+
+.entry li::before {
+  content: "- ";
+  color: var(--accent);
+}
+
+.stack-lg {
+  margin-top: 26px;
+}
+
+/* Inline web player on the landing page ---------------------------------- */
+
+.player-slot {
+  position: relative;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-raise);
+}
+
+.slot-poster {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  /* An explicit width stops the aspect ratio transferring min-height into it. */
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 280px;
+  padding: 24px;
+  text-align: center;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 31px, var(--grid-line) 31px 32px),
+    repeating-linear-gradient(90deg, transparent 0 31px, var(--grid-line) 31px 32px),
+    var(--surface);
+}
+
+.slot-poster p {
+  color: var(--text-faint);
+  font-size: 0.84rem;
+  max-width: 52ch;
+  margin: 0;
+}
+
+.poster-title {
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.slot-form {
+  display: grid;
+  gap: 11px;
+  width: min(560px, 100%);
+}
+
+.slot-label {
+  text-align: left;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.slot-actions {
+  display: flex;
+  gap: 9px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* The stage stays hidden while the poster is showing. */
+.player-slot #inline-stage {
+  display: none;
+  background: #000;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.player-slot .slot-poster[hidden] ~ #inline-stage {
+  display: block;
+}
+
+.slot-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid var(--line-strong);
+  background: var(--surface);
+  padding: 7px 11px;
+  color: var(--text-faint);
+  font-size: 0.78rem;
+}
+
+.slot-status .spacer {
+  margin-left: auto;
+}
+
+.slot-status a {
+  color: var(--text-dim);
+}
+
+.player-slot.is-dragging::after {
+  content: "release to load this file";
+  position: absolute;
+  inset: 6px;
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--accent);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  color: var(--accent);
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+/* Two-up content grid ----------------------------------------------------- */
+
+.two-col {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  align-items: start;
+}
+
+.sub-title {
+  color: var(--text-faint);
+  font-size: 0.74rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+
+/* Debugger mock: gutter with a breakpoint, plus a locals list ------------- */
+
+.dbg {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-raise);
+  font-size: 0.78rem;
+  line-height: 1.7;
+  overflow: hidden;
+}
+
+.dbg .ln,
+.dbg .src {
+  margin: 0;
+  padding: 7px 0;
+}
+
+.dbg .ln {
+  list-style: none;
+  text-align: right;
+  color: var(--text-faint);
+  border-right: 1px solid var(--line);
+  padding-inline: 8px;
+}
+
+.dbg .src {
+  padding-inline: 10px;
+  overflow-x: auto;
+  white-space: pre;
+  color: var(--text-dim);
+}
+
+.dbg .ln .bp {
+  color: var(--bad);
+}
+
+/* Closing call to action -------------------------------------------------- */
+
+.cta {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  padding: 20px 18px 18px;
+  margin-top: 34px;
+}
+
+.cta h2 {
+  margin: 0 0 6px;
+  font-size: 1.02rem;
+}
+
+.cta p {
+  color: var(--text-dim);
+  font-size: 0.88rem;
+  margin: 0 0 14px;
+  max-width: 66ch;
+}
+
+.cta .hero-actions {
+  margin: 0;
+}
+
+@media (max-width: 1180px) {
+  .doc-shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .rail {
+    position: static;
+    margin-bottom: 26px;
+  }
+
+  .rail ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+
+  .rail li {
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+  }
+
+  .rail-foot {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+}

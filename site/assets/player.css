@@ -1,0 +1,268 @@
+/* LibreShockwave web player page: app shell, stage, transport, inspector rail, console. */
+
+.player-shell {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  align-items: start;
+  padding: 20px 0 40px;
+}
+
+.player-shell > .banner {
+  grid-column: 1 / -1;
+}
+
+.stage-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  min-height: calc(100vh - var(--header-h) - 60px);
+}
+
+.player-shell > aside {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+  min-width: 0;
+}
+
+/* The column gap owns the spacing here, so the group boxes drop their own. */
+.stage-col > .panel,
+.player-shell > aside > .panel {
+  margin-top: 0;
+}
+
+/* Screen ------------------------------------------------------------------ */
+
+.screen-frame {
+  border: 1px solid var(--line-strong);
+  background: var(--bg-raise);
+}
+
+.screen-bar {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex-wrap: wrap;
+  padding: 7px 11px;
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text-faint);
+  font-size: 0.76rem;
+}
+
+.screen-bar b {
+  color: var(--text);
+  font-weight: 400;
+}
+
+/* The state is one plain English word written by the player script. The state
+   class only tints it, so the meaning survives without colour. */
+.status-pill {
+  color: var(--text);
+}
+
+.status-pill.is-loading {
+  color: var(--warn);
+}
+
+.status-pill.is-playing {
+  color: var(--good);
+}
+
+.status-pill.is-paused {
+  color: var(--sky);
+}
+
+.status-pill.is-error {
+  color: var(--bad);
+}
+
+.screen-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 320px;
+  padding: 16px;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 15px, rgba(255, 255, 255, 0.022) 15px 16px),
+    #05070a;
+}
+
+:root[data-theme="light"] .screen-stage {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 15px, rgba(0, 0, 0, 0.05) 15px 16px),
+    #0d1219;
+}
+
+#stage {
+  display: block;
+  max-width: 100%;
+  /* Two auto dimensions plus both maxima scale a canvas down with its ratio.
+     The reserve is the stage chrome plus the transport, tip, and console
+     blocks below it, so the console stays on screen on short viewports. */
+  max-height: max(150px, calc(100vh - 480px));
+  height: auto;
+  background: #000;
+  border: 1px solid var(--line-strong);
+  image-rendering: pixelated;
+  touch-action: none;
+}
+
+.screen-stage.is-dragging::after {
+  content: "release to load this file";
+  position: absolute;
+  inset: 8px;
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--accent);
+  background: rgba(5, 7, 10, 0.8);
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.screen-hint {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 92%;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-faint);
+  pointer-events: none;
+}
+
+.screen-hint::before {
+  content: "> ";
+  color: var(--accent);
+}
+
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 9px 11px;
+  border-top: 1px solid var(--line-strong);
+  background: var(--surface);
+}
+
+.transport .spacer {
+  margin-left: auto;
+}
+
+/* Console sits at the foot of the stage column so it is visible on load. */
+.console-dock {
+  margin-top: auto;
+}
+
+.console-dock .panel-actions {
+  align-items: center;
+}
+
+.log {
+  width: 100%;
+  min-height: 128px;
+  max-height: 30vh;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: var(--bg-raise);
+  color: var(--text-dim);
+  font: 400 0.76rem/1.6 var(--mono);
+  padding: 9px;
+  resize: vertical;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.log:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.runtime-note {
+  font-size: 0.74rem;
+  color: var(--text-faint);
+  align-self: center;
+  overflow-wrap: anywhere;
+}
+
+.runtime-note b {
+  color: var(--text-dim);
+  font-weight: 400;
+}
+
+/* Inspector rail ---------------------------------------------------------- */
+
+.meta-list {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 3px 14px;
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.meta-list dt {
+  color: var(--text-faint);
+}
+
+.meta-list dd {
+  margin: 0;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+details.tip {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  padding: 9px 13px;
+  font-size: 0.84rem;
+  color: var(--text-dim);
+}
+
+details.tip summary {
+  cursor: pointer;
+  color: var(--text);
+}
+
+details.tip summary::marker {
+  color: var(--accent);
+}
+
+details.tip p {
+  margin: 9px 0 4px;
+}
+
+details.tip p:last-child {
+  margin-bottom: 2px;
+}
+
+/* Short viewports cannot hold the stage and the console at once. Trim both so
+   the console needs only a small scroll instead of a full page of it. */
+@media (max-height: 800px) {
+  .screen-stage {
+    min-height: 200px;
+  }
+
+  .log {
+    min-height: 84px;
+    max-height: 22vh;
+  }
+}
+
+@media (max-width: 1020px) {
+  .player-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* A stacked layout has no column foot to dock against. */
+  .stage-col {
+    min-height: 0;
+  }
+
+  .console-dock {
+    margin-top: 0;
+  }
+}

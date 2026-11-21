@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web player - LibreShockwave</title>
+  <meta name="description" content="Play a Director or Shockwave movie in your browser with the LibreShockwave WebAssembly runtime. Load a movie URL or a local file, set external parameters, override the tempo, and read the Lingo debug log.">
+  <meta name="theme-color" content="#0a0b0c">
+  <meta name="robots" content="index,follow">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/controls.css">
+  <link rel="stylesheet" href="assets/player.css">
+</head>
+<body>
+<a class="skip-link" href="#stage">Skip to the stage</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <img src="assets/logo.svg" alt="" width="20" height="20">
+      <span>Libre<b>Shockwave</b></span>
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="./#play">play</a>
+      <a href="./#features">features</a>
+      <a href="./#formats">formats</a>
+      <a href="./#debugger">debugger</a>
+      <a href="./#build">build</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to light theme">light</button>
+      <a class="btn small" href="https://github.com/Quackster/LibreShockwave">github</a>
+    </div>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel">menu</button>
+  </div>
+  <div class="menu-panel" id="menu-panel">
+    <ul>
+      <li><a href="./#play">play a movie</a></li>
+      <li><a href="./#features">what the runtime does</a></li>
+      <li><a href="./#formats">formats it reads</a></li>
+      <li><a href="./#debugger">debugger</a></li>
+      <li><a href="./#build">build and embed</a></li>
+      <li><a href="https://github.com/Quackster/LibreShockwave">source on GitHub</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="player-shell">
+
+    <div class="banner" id="banner" role="status"></div>
+
+    <div class="stage-col">
+      <div class="screen-frame">
+        <div class="screen-bar">
+          <span class="status-pill" id="status" role="status"><span>Idle</span></span>
+          <span>frame <b id="frame-info">none</b></span>
+          <span>size <b id="size-info">unknown</b></span>
+          <span>tempo <b id="tempo-info">none</b></span>
+        </div>
+
+        <div class="screen-stage" id="screen">
+          <canvas id="stage" width="640" height="480" tabindex="0" aria-label="Movie stage"></canvas>
+          <div class="screen-hint" id="hint">Drop a movie here, or load one from a URL on the right.</div>
+        </div>
+
+        <div class="transport">
+          <button class="btn small" id="play" type="button">play</button>
+          <button class="btn small" id="pause" type="button">pause</button>
+          <button class="btn small" id="stop" type="button">stop</button>
+          <button class="btn small ghost" id="reload" type="button">reload</button>
+          <span class="spacer"></span>
+          <button class="btn small ghost" id="fullscreen" type="button">fullscreen</button>
+        </div>
+      </div>
+
+      <details class="tip">
+        <summary>how to use this page</summary>
+        <p>
+          Load a movie from a URL, from a file on disk, or by dropping it on the stage. Remote URLs need
+          CORS or must share this origin. The stage takes keyboard and mouse focus when you click it.
+          The right-click menu on the stage has the About panel and sprite debug entries.
+        </p>
+        <p>
+          Network games need the WebSocket relay, because a browser cannot open a raw TCP socket. Set the
+          relay path under Network, then press <strong>Restart session</strong>.
+        </p>
+      </details>
+
+      <div class="panel console-dock">
+        <h2>Debug log</h2>
+        <textarea class="log" id="debug-log" readonly spellcheck="false"
+                  aria-label="Runtime and Lingo diagnostics"
+                  placeholder="Lingo output, warnings, and runtime diagnostics appear here."></textarea>
+        <div class="panel-actions">
+          <button class="btn small" id="clear-log" type="button">clear</button>
+          <span class="runtime-note" id="runtime-note"></span>
+        </div>
+      </div>
+    </div>
+
+    <aside>
+      <form class="panel" id="load-form">
+        <h2>Movie</h2>
+        <div class="field">
+          <label for="movie-url">url</label>
+          <input id="movie-url" type="text" inputmode="url" spellcheck="false" autocomplete="off"
+                 placeholder="https://example.com/game.dcr">
+          <p class="hint">Accepted: .dir, .dcr, .dxr, .cct, .cst</p>
+        </div>
+        <div class="panel-actions">
+          <button class="btn small primary" type="submit">load</button>
+          <label class="btn small" for="open-file">open file</label>
+          <input id="open-file" type="file" accept=".dir,.dcr,.dxr,.cct,.cst" hidden>
+        </div>
+      </form>
+
+      <div class="panel">
+        <h2>External parameters</h2>
+        <div class="field">
+          <label for="params">sw1 &hellip; swN</label>
+          <textarea id="params" spellcheck="false" rows="7" placeholder="sw1=site.url=http://example.com&#10;sw2=connection.info.host=example.com;connection.info.port=30001"></textarea>
+          <p class="hint">
+            One setting per line. A line that starts with <code>swN=</code> opens a slot. Any other line is
+            appended to the current slot with a semicolon. The runtime reloads these on the next load.
+          </p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Playback</h2>
+        <div class="row-2">
+          <div class="field">
+            <label for="tempo-override">tempo override</label>
+            <input id="tempo-override" type="number" min="0" max="240" step="1" value="0">
+            <p class="hint">0 uses the movie tempo.</p>
+          </div>
+          <div class="field">
+            <label for="slow-handler-ms">slow handler warn (ms)</label>
+            <input id="slow-handler-ms" type="number" min="0" max="60000" step="50" value="1000">
+          </div>
+        </div>
+        <label class="check" for="debug-playback">
+          <input id="debug-playback" type="checkbox"> Debug playback messages
+        </label>
+      </div>
+
+      <div class="panel">
+        <h2>Network</h2>
+        <div class="field">
+          <label for="websocket-path">websocket relay path</label>
+          <input id="websocket-path" type="text" spellcheck="false" placeholder="/websocket">
+          <p class="hint">Used by the Multiuser relay. Empty uses the worker default.</p>
+        </div>
+        <div class="field">
+          <label for="websocket-ssl">relay TLS</label>
+          <select id="websocket-ssl">
+            <option value="">Follow the page</option>
+            <option value="true">Force wss</option>
+            <option value="false">Force ws</option>
+          </select>
+        </div>
+        <label class="check" for="preload-casts">
+          <input id="preload-casts" type="checkbox" checked> Preload external casts
+        </label>
+        <div class="panel-actions">
+          <button class="btn small" id="restart-session" type="button">restart session</button>
+        </div>
+        <p class="hint">Relay path, TLS, and cast preloading are read once per session.</p>
+      </div>
+
+      <div class="panel">
+        <h2>Movie info</h2>
+        <dl class="meta-list" id="movie-meta">
+          <dt>Stage width</dt><dd>unknown</dd>
+          <dt>Stage height</dt><dd>unknown</dd>
+          <dt>State</dt><dd>idle</dd>
+        </dl>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="statusline">
+      <span><b>license</b> AGPL-3.0</span>
+      <span><b>note</b> Shockwave and Director are trademarks of Adobe. Not affiliated.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/runtime-loader.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/player-page.js"></script>
+</body>
+</html>

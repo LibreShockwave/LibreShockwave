@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="LibreShockwave">
+  <rect x="1.5" y="1.5" width="29" height="29" rx="7" fill="#0d1219" stroke="#ff9f1c" stroke-width="2.2"/>
+  <path d="M6.5 24.5 12 8.5" stroke="#56c8f5" stroke-width="1.4" opacity=".55"/>
+  <path d="M11.5 24.5 17 8.5" stroke="#56c8f5" stroke-width="1.4" opacity=".3"/>
+  <path d="M13.4 11.2h9.4a1.6 1.6 0 0 1 1.36 2.43l-4.7 7.4a1.6 1.6 0 0 1-2.72 0l-4.7-7.4A1.6 1.6 0 0 1 13.4 11.2Z" fill="#ff9f1c"/>
+  <rect x="5.6" y="5.6" width="3.2" height="3.2" rx="1" fill="#56c8f5"/>
+</svg>
